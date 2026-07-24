@@ -14,6 +14,8 @@ spec:
       labels:
         app: cloud-application
     spec:
+      imagePullSecrets:
+      - name: mgc-registry-secret
       containers:
       - name: cloud-application
         image: container-registry.br-se1.magalu.cloud/${MGC_REGISTRY_NAME}/cloud-application:latest
@@ -47,6 +49,6 @@ spec:
     app: cloud-application
   type: LoadBalancer
   ports:
-  - port: 8000
+  - port: 80
     targetPort: 8000
     protocol: TCP
